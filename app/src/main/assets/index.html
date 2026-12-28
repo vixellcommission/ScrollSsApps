@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0f131f">
+  <title>ScrollCap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">SC</div>
+      <div>
+        <div class="brand-name">ScrollCap</div>
+        <div class="brand-sub">LONG SCREENSHOT TOOL</div>
+      </div>
+      <div class="version">v1.0</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> CAPTURE LINTAS APLIKASI</div>
+      <h1>Riwayat chat,<br><span>jadi satu gambar.</span></h1>
+      <p>Ambil beberapa bagian layar saat kamu menggulir chat, lalu gabungkan menjadi satu screenshot panjang.</p>
+      <div class="hero-art" aria-hidden="true">
+        <div class="phone-frame">
+          <div class="phone-head"><span></span><span></span><span></span></div>
+          <div class="chat-line left w75"></div>
+          <div class="chat-line right w62"></div>
+          <div class="chat-line left w86"></div>
+          <div class="chat-line left w52"></div>
+          <div class="chat-line right w78"></div>
+          <div class="chat-line left w68"></div>
+          <div class="stitch-tag"> <span>↓</span> SCROLL + GABUNGKAN </div>
+        </div>
+        <div class="spark spark-a">✳</div><div class="spark spark-b">✦</div>
+      </div>
+    </section>
+
+    <section class="status-card">
+      <div class="status-top">
+        <div>
+          <div class="section-kicker">SESI SCREENSHOT</div>
+          <div class="status-title" id="statusTitle">Belum dimulai</div>
+        </div>
+        <div class="status-indicator" id="statusIndicator"><span></span></div>
+      </div>
+      <div class="progress-row">
+        <div class="capture-number" id="captureCount">0</div>
+        <div class="progress-copy"><strong>bagian layar</strong><small>ditangkap dalam sesi ini</small></div>
+        <div class="progress-track"><span id="progressFill"></span></div>
+      </div>
+      <p class="status-message" id="statusMessage">Mulai sesi untuk mengaktifkan izin screen capture dan tombol melayang.</p>
+    </section>
+
+    <section class="actions">
+      <button class="primary-button" id="startButton" onclick="startSession()">
+        <span class="button-icon">◎</span><span><strong>Mulai sesi capture</strong><small>Aktifkan izin dan tombol melayang</small></span><span class="arrow">›</span>
+      </button>
+      <div class="button-grid">
+        <button class="secondary-button" onclick="showFloating()"><span class="mini-icon">◉</span><strong>Tampilkan tombol</strong></button>
+        <button class="secondary-button" onclick="finishSession()"><span class="mini-icon">↧</span><strong>Gabungkan & simpan</strong></button>
+      </div>
+      <button class="text-button" onclick="clearSession()">Hapus bagian yang sudah diambil</button>
+    </section>
+
+    <section class="guide-card">
+      <div class="guide-heading"><span class="guide-icon">✦</span><div><div class="section-kicker">CARA PAKAI</div><h2>Ambil chat panjang</h2></div></div>
+      <div class="steps">
+        <div class="step"><div class="step-no">01</div><div><strong>Mulai sesi</strong><p>Berikan izin tampil di atas aplikasi dan izin berbagi layar dari Android.</p></div></div>
+        <div class="step"><div class="step-no">02</div><div><strong>Buka riwayat chat</strong><p>Pindah ke ChatGPT atau aplikasi chat lain. Tombol SC tetap melayang.</p></div></div>
+        <div class="step"><div class="step-no">03</div><div><strong>Scroll dan ambil berulang</strong><p>Gulir sekitar 35–45% tinggi layar, lalu tekan <b>Ambil</b>. Sisakan bagian yang sama agar gambar dapat disambung.</p></div></div>
+        <div class="step"><div class="step-no">04</div><div><strong>Gabungkan & simpan</strong><p>Tekan Selesai pada tombol melayang. Hasil PNG masuk ke Galeri.</p></div></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>SCROLLCAP</span><span>Privat • Diproses di perangkat</span>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
